@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100">
+
+    <div class="w-full max-w-3xl bg-white/80 backdrop-blur-md shadow-xl rounded-2xl p-8 border border-white/40">
+        
+        <!-- Tabs -->
+        <div class="tabs_box flex gap-4 mb-6">
+            <button class="tab_btn px-4 py-2 bg-blue-100 text-blue-700 rounded-xl hover:bg-blue-200 transition font-medium">
+                Home
+            </button>
+            <button class="tab_btn px-4 py-2 bg-purple-100 text-purple-700 rounded-xl hover:bg-purple-200 transition font-medium">
+                About
+            </button>
+            <button class="tab_btn px-4 py-2 bg-pink-100 text-pink-700 rounded-xl hover:bg-pink-200 transition font-medium">
+                Blogs
+            </button>
+            <button class="tab_btn px-4 py-2 bg-teal-100 text-teal-700 rounded-xl hover:bg-teal-200 transition font-medium">
+                Contact us
+            </button>
+        </div>
+
+        <!-- Content Box -->
+        <div class="contact_box bg-white/70 p-6 rounded-xl shadow-inner border border-gray-200">
+            
+            <div class="content" id="Home">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Home</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis eos, aliquid similique ea quos ipsum.
+                </p>
+            </div>
+
+            <div class="content" id="About">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">About</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis eos, aliquid similique ea quos ipsum.
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ex et, voluptas praesentium dolorum vero dolorem tempore recusandae maiores placeat, doloremque consectetur assumenda consequatur! Iure impedit ea voluptatem eveniet recusandae id.
+                </p>
+            </div>
+
+            <div class="content" id="Blogs">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Blogs</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis eos, aliquid similique ea quos ipsum.
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facere, minus. Tempora fuga officiis eligendi esse suscipit blanditiis deleniti commodi consequuntur voluptatum est aperiam, nihil maiores soluta tenetur, cupiditate vel odio!
+                    Laboriosam reprehenderit, magni nemo fugiat necessitatibus similique totam molestias! Earum molestiae harum aut in temporibus mollitia excepturi autem qui quia ex quo ratione, aperiam aliquid accusantium similique enim animi ab?
+                </p>
+            </div>
+
+            <div class="content" id="Contactus">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2">Contact us</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis eos, aliquid similique ea quos ipsum.
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. A accusamus esse eveniet. Distinctio iste molestiae dolorum animi doloremque. Enim quas ex consequatur nemo et unde omnis esse possimus repudiandae autem.
+                    Illum vero quo sunt, nisi eveniet quaerat soluta incidunt ducimus ipsa eos consequuntur, facere suscipit veritatis quisquam. Id animi reprehenderit repellendus ea voluptatum magni neque quasi accusantium itaque ullam. Eum!
+                    Assumenda libero placeat sunt numquam, sequi exercitationem, nisi quaerat repudiandae id aspernatur quas autem quidem quae rem dicta perferendis. Accusantium in facere quae! In numquam vitae fugit recusandae. Atque, dolore.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Your JS (unchanged) -->
+    <script>
+        const content=document.querySelectorAll(".content");
+        const allTabs=document.querySelectorAll(".tab_btn");
+
+        content.forEach((eachContent)=>{
+            eachContent.classList.add("hidden");
+        })
+        content[0].classList.remove("hidden");
+        allTabs.forEach((eachTab)=>{
+            eachTab.addEventListener('click',(event)=>{
+                let id=event.target.innerText.replaceAll(" ","");
+                
+                content.forEach((eachContent)=>{
+                    eachContent.classList.add("hidden");
+                });
+
+                document.querySelector(`#${id}`).classList.remove("hidden");
+
+            })
+        })
+    </script>
+</body>
+</html>
